@@ -20,20 +20,19 @@ impl Die {
         }
 
         let caps = re.captures(notation).unwrap();
-        let mut level: u32 = 1;
-        let mut modifier: u32 = 1;
+        // println!("{:?} {:?}", caps, caps.get(1).unwrap());
+        let level: u32;
+        let modifier: u32;
 
-        match caps.len() {
-            1 => {
-                level = caps.get(1).unwrap().as_str().parse().unwrap();
-                modifier = 1;
-            }
-            2 => {
-                level = caps.get(2).unwrap().as_str().parse().unwrap();
-                modifier = caps.get(1).unwrap().as_str().parse().unwrap();
-            }
-            _ => Err(())?,
-        }
+        level = match caps.get(2).unwrap().as_str().parse() {
+            Ok(t) => t,
+            Err(_) => return Err(()),
+        };
+        modifier = match caps.get(1).unwrap().as_str().parse() {
+            Ok(t) => t,
+            Err(_) => return Err(()),
+        };
+
         Ok(Die::new(level, modifier))
     }
 
