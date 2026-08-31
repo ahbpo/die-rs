@@ -11,7 +11,7 @@ Usage: die [OPTION] [NOTATION]
   -v, --version     print program version
   -it               run interactively";
 
-const VERSION: &str = "0.1.0";
+const VERSION: &str = "1.0.0";
 
 const INTER_HELP: &str = "\
 die interactive help (dih)
