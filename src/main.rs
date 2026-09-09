@@ -2,6 +2,7 @@ use rand::{self, RngExt};
 use regex::{Match, Regex};
 use std::io::Write;
 
+#[cfg(test)]
 mod tests;
 
 const HELP_TEXT: &str = "\
